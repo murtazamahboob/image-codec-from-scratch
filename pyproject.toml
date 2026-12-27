@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-codec-from-scratch"
+version = "1.0.0"
+description = "Image codec from scratch: a JPEG-style teaching codec in pure NumPy — 8x8 DCT from an explicit cosine matrix, quality-scaled quantisation, zig-zag scan, run-length + canonical Huffman coding in its own container format, plus a byte-exact lossless mode and honest rate-distortion (PSNR) reporting on bundled synthetic images. Not JPEG-compatible; fully offline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy==1.26.4"]
+
+[project.scripts]
+imgcodec = "imagecodec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
